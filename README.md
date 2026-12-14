@@ -19,7 +19,7 @@ O ecossistema implementa um sistema distribuído de acionamento crítico, monito
 
 | Componente | Repositório | Descrição |
 | :--- | :--- | :--- |
-| **Hub Central & Infraestrutura (Este Repo)** | [caiodantass/IOT](https://github.com/caiodantass/IOT) | Arquitetura evolutiva (4 fases), Docker Compose, configurações do Mosquitto/Home Assistant, relatórios técnicos e vídeos de demonstração. |
+| **Hub Central & Infraestrutura (Este Repo)** | [caiodantass/Gotham-IoT-Command-Hub](https://github.com/caiodantass/Gotham-IoT-Command-Hub) | Arquitetura evolutiva (4 fases), Docker Compose, configurações do Mosquitto/Home Assistant, relatórios técnicos e vídeos de demonstração. |
 | **Node A — Bat-Button (Firmware)** | [caiodantass/Bat_botao](https://github.com/caiodantass/Bat_botao) | Firmware ESP32-S3 (C / FreeRTOS / ESP-IDF) com botão físico no GPIO 4, debounce, sincronização bidirecional, LWT e heartbeat JSON. |
 | **Node B — Bat-Sinal (Firmware Atuador)** | [RafaelBerg/Bat_sinal](https://github.com/RafaelBerg/Bat_sinal) | Firmware ESP32-S3 atuador do refletor LED (GPIO 10), assinatura MQTT, LWT e heartbeat. |
 | **Central de Inteligência Web (Fase 3)** | [RafaelBerg/IOT-Web](https://github.com/RafaelBerg/IOT-Web) | Aplicação Full-Stack (React, Vite, Node.js, Express, Socket.IO e MySQL) com histórico de 24h e comando remoto. |
@@ -63,11 +63,11 @@ flowchart TD
 
 | Fase | Módulo | Foco Técnico & Entregas | Documentação / Evidências |
 | :-: | :--- | :--- | :---: |
-| **00** | **Prototipação em Simulador** | Simulação de circuito e lógica embarcada em nuvem via Wokwi | [Simular no Wokwi](https://wokwi.com/projects/474274577019362305) |
-| **01** | **Comunicação Borda-a-Borda** | Dois nós ESP32-S3 (`Bat_botao` e `Bat_sinal`) trocando comandos e heartbeats via MQTT | [README.md](Projeto%201/README.md) |
-| **02** | **Gateway Linux Embarcado** | Broker Mosquitto dedicado em **Raspberry Pi**, rede privada e log de auditoria caixa-preta | [Relatório](Projeto%202/relatorio.md) · [Vídeo](Projeto%202/video.mp4) |
-| **03** | **Central de Inteligência Web** | Dashboard **React** + **Node.js/Socket.IO** + **MySQL** com histórico 24h e comando reverso | [README](Projeto%203/README.md) · [Relatório](Projeto%203/relatorio.md) |
-| **04** | **Central de Comando (Final)** | **Docker Compose** (Mosquitto + Home Assistant), Lovelace, SQLite 24h e automações de segurança | [README](Projeto%20Final/README.md) · [Relatório](Projeto%20Final/relatorio.md) · [Vídeo](Projeto%20Final/video_demonstracao_com_audio.mp4) |
+| **00** | **Prototipação em Simulador** | Simulação de circuito e lógica embarcada em nuvem via Wokwi | [Pasta](00-wokwi-hardware-simulation/) · [Simular no Wokwi](https://wokwi.com/projects/474274577019362305) |
+| **01** | **Comunicação Borda-a-Borda** | Dois nós ESP32-S3 (`Bat_botao` e `Bat_sinal`) trocando comandos e heartbeats via MQTT | [README.md](01-esp32-mqtt-edge-communication/README.md) |
+| **02** | **Gateway Linux Embarcado** | Broker Mosquitto dedicado em **Raspberry Pi**, rede privada e log de auditoria caixa-preta | [Relatório](02-raspberry-pi-mqtt-gateway/relatorio.md) · [Vídeo](02-raspberry-pi-mqtt-gateway/video.mp4) |
+| **03** | **Central de Inteligência Web** | Dashboard **React** + **Node.js/Socket.IO** + **MySQL** com histórico 24h e comando reverso | [README](03-fullstack-iot-web-dashboard/README.md) · [Relatório](03-fullstack-iot-web-dashboard/relatorio.md) |
+| **04** | **Central de Comando (Final)** | **Docker Compose** (Mosquitto + Home Assistant), Lovelace, SQLite 24h e automações de segurança | [README](04-docker-home-assistant-hub/README.md) · [Relatório](04-docker-home-assistant-hub/relatorio.md) · [Vídeo](04-docker-home-assistant-hub/video_demonstracao_com_audio.mp4) |
 
 ---
 
@@ -106,19 +106,19 @@ flowchart TD
 ## Estrutura do Repositório
 
 ```text
-IOT/
-├── Atividade 2/                   # Link de simulação de hardware no Wokwi
-├── Projeto 1/                     # Especificação e contrato MQTT da comunicação borda-a-borda
-├── Projeto 2/                     # Relatório técnico do Gateway Raspberry Pi + vídeo em bancada
-├── Projeto 3/                     # Documentação da Central de Inteligência Web (React/Node/MySQL)
-├── Projeto Final/
-│   ├── docker-compose.yml         # Orquestração unificada: Eclipse Mosquitto + Home Assistant Core
-│   ├── mosquitto/config/          # Configuração do broker MQTT (porta 1883)
+Gotham-IoT-Command-Hub/
+├── 00-wokwi-hardware-simulation/       # Simulação de hardware e circuito na nuvem (Wokwi)
+├── 01-esp32-mqtt-edge-communication/   # Especificação e contrato MQTT borda-a-borda (ESP32-S3)
+├── 02-raspberry-pi-mqtt-gateway/       # Relatório técnico do Gateway Raspberry Pi + vídeo em bancada
+├── 03-fullstack-iot-web-dashboard/     # Documentação da Central de Inteligência Web (React/Node/MySQL)
+├── 04-docker-home-assistant-hub/
+│   ├── docker-compose.yml              # Orquestração unificada: Eclipse Mosquitto + Home Assistant Core
+│   ├── mosquitto/config/               # Configuração do broker MQTT (porta 1883)
 │   ├── homeassistant/
-│   │   ├── configuration.yaml     # Entidades MQTT (switch + binary_sensors com expire_after)
-│   │   ├── automations.yaml       # Regras de auto-off (30s) e alertas críticos persistentes
-│   │   └── ui-lovelace.yaml       # Dashboard tático com controles, gráficos 1h/24h e logbook
-│   ├── relatorio.md               # Relatório técnico completo com diagramas e resultados
+│   │   ├── configuration.yaml          # Entidades MQTT (switch + binary_sensors com expire_after)
+│   │   ├── automations.yaml            # Regras de auto-off (30s) e alertas críticos persistentes
+│   │   └── ui-lovelace.yaml            # Dashboard tático com controles, gráficos 1h/24h e logbook
+│   ├── relatorio.md                    # Relatório técnico completo com diagramas e resultados
 │   └── video_demonstracao_com_audio.mp4
 └── README.md
 ```
@@ -135,8 +135,8 @@ IOT/
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/caiodantass/IOT.git
-cd IOT/"Projeto Final"
+git clone https://github.com/caiodantass/Gotham-IoT-Command-Hub.git
+cd Gotham-IoT-Command-Hub/04-docker-home-assistant-hub
 
 # 2. Suba o Broker MQTT (Mosquitto) e o Home Assistant Core
 docker compose up -d
@@ -150,7 +150,7 @@ docker compose ps
 2. Configure a integração **MQTT** apontando para o broker `mosquitto` na porta `1883`.
 3. O dashboard **Central de Comando de Gotham** (`ui-lovelace.yaml`), as entidades MQTT e as automações de segurança são carregados automaticamente.
 
-> Para instruções detalhadas de gravação dos ESP32 e testes em bancada, consulte [Projeto Final/README.md](Projeto%20Final/README.md) e [caiodantass/Bat_botao](https://github.com/caiodantass/Bat_botao).
+> Para instruções detalhadas de gravação dos ESP32 e testes em bancada, consulte [04-docker-home-assistant-hub/README.md](04-docker-home-assistant-hub/README.md) e [caiodantass/Bat_botao](https://github.com/caiodantass/Bat_botao).
 
 ---
 

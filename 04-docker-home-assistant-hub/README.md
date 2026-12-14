@@ -24,7 +24,7 @@ O sistema completo é composto pela integração dos seguintes repositórios:
 
 | Componente | Repositório | Descrição |
 |---|---|---|
-| **Central de IoT (Monorepo)** | [caiodantass/IOT](https://github.com/caiodantass/IOT) | Documentação e relatórios de todos os projetos (1 ao Final). |
+| **Central de IoT (Monorepo)** | [caiodantass/Gotham-IoT-Command-Hub](https://github.com/caiodantass/Gotham-IoT-Command-Hub) | Documentação e relatórios de todas as fases (00 a 04). |
 | **Node A (Bat-Button)** | [caiodantass/Bat_botao](https://github.com/caiodantass/Bat_botao) | Firmware ESP32-S3 com botão físico de emergência, debounce, LWT e heartbeat. |
 | **Node B (Bat-Sinal)** | [RafaelBerg/Bat_sinal](https://github.com/RafaelBerg/Bat_sinal) | Firmware ESP32-S3 atuador do refletor (LED no GPIO 10), LWT e heartbeat. |
 | **Servidor e Automação (Projeto Final)** | [RafaelBerg/Iot-Projeto-Final](https://github.com/RafaelBerg/Iot-Projeto-Final) | Compose, configurações do Mosquitto e Home Assistant (YAMLs). |
@@ -63,7 +63,7 @@ flowchart TD
 - Framework **ESP-IDF v5.x** configurado (para compilar e gravar os firmwares).
 
 ### 2. Subir o Servidor (Mosquitto + Home Assistant)
-No terminal desta pasta (`Projeto Final`):
+No terminal desta pasta (`04-docker-home-assistant-hub`):
 ```powershell
 docker compose up -d
 ```
