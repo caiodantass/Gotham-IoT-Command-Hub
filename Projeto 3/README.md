@@ -6,4 +6,4 @@ Dashboard web do Bat-Sinal. O backend Node.js assina o MQTT do gateway, grava ca
 
 Relatório da atividade: [`relatorio.md`](relatorio.md)
 
-Este diretório só documenta o conjunto. Firmware dos nós: [Projeto 1](../projeto_1/README.md). Gateway Mosquitto: [Projeto 2](../projeto_2/relatorio.md).
+Este diretório só documenta o conjunto. Firmware dos nós: [Projeto 1](../Projeto%201/README.md). Gateway Mosquitto: [Projeto 2](../Projeto%202/relatorio.md).

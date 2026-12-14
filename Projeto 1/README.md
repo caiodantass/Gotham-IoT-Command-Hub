@@ -20,7 +20,7 @@ Tópico de comando: `gotham/dpgc/berg_caio/batsignal`
 - `BAT_SIGNAL_ON` → LED em nível alto. Log: `[ALERTA] Bat-Sinal Ativado! O Cavaleiro das Trevas foi convocado.`
 - `BAT_SIGNAL_OFF` → LED em nível baixo. Log: `[INFO] Bat-Sinal Desativado.`
 
-Heartbeat a cada 30 s em `gotham/dpgc/status`:
+Heartbeat a cada 30 s em `gotham/dpgc/berg_caio/status`:
 
 ```text
 {"device": "bat_sinal", "status": "ONLINE", "uptime_s": 120}
